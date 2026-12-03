@@ -8,15 +8,40 @@
   <meta name="robots" content="noindex,follow" />
   <link rel="canonical" href="https://navaark.com/insights/walmart-otif-diagnostics/" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css" />
   <link rel="icon" href="../../logo.png" />
   <style>html{scroll-behavior:smooth}a:focus-visible,button:focus-visible{outline:2px solid #1B2A4A;outline-offset:2px}</style>
 </head>
 <body class="bg-white text-slate-800 antialiased">
-  <header class="sticky top-0 z-30 border-b border-slate-100 bg-white/85 backdrop-blur">
-    <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5" aria-label="Main navigation">
-      <a href="/" class="flex items-center gap-2 text-lg font-extrabold tracking-tight"><img src="../../logo.png" class="h-9 w-9 rounded-md" alt="Navaark" /> Navaark</a>
-      <div class="hidden items-center gap-6 text-sm text-slate-600 sm:flex"><a href="../../services.html" class="hover:text-slate-900">Services</a><a href="https://calendar.app.google/cm4nGc9spB4UnLk68" target="_blank" rel="noopener" class="hover:text-slate-900">Book a call</a><a href="../" class="font-semibold text-slate-900">Insights</a><a href="https://calendar.app.google/cm4nGc9spB4UnLk68" target="_blank" rel="noopener" class="rounded-lg bg-[#1B2A4A] px-4 py-2 font-semibold text-white hover:bg-[#2F3E5E]">Book a call</a></div>
+  <!-- NAV -->
+  <header class="site-header">
+    <nav class="mx-auto max-w-6xl px-5 h-16 flex items-center justify-between" aria-label="Main navigation">
+      <a href="/" class="flex items-center gap-2 font-extrabold tracking-tight text-lg text-slate-900"><img src="/logo.png" class="h-9 w-9 rounded-md" alt="Navaark" /> Navaark</a>
+      <div class="hidden sm:flex items-center gap-6 text-sm">
+        <a href="/vantage.html" class="nav-link">Vantage</a>
+        <a href="/shelfkeep.html" class="nav-link">ShelfKeep</a>
+        <a href="/services.html" class="nav-link">Services</a>
+        <a href="/signals.html" class="nav-link">Signals</a>
+        <a href="/about.html" class="nav-link">About</a>
+        <a href="https://calendar.app.google/cm4nGc9spB4UnLk68" target="_blank" rel="noopener" class="btn btn-navy btn-sm">Book a call</a>
+      </div>
+      <button type="button" class="sm:hidden rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700" aria-expanded="false" aria-controls="mobile-menu" onclick="var m=document.getElementById('mobile-menu');var o=m.classList.toggle('hidden');this.setAttribute('aria-expanded',String(!o));this.textContent=o?'Close':'Menu';">Menu</button>
     </nav>
+    <div id="mobile-menu" class="hidden sm:hidden border-t border-slate-100 bg-white px-5 py-3 text-sm">
+      <a href="/vantage.html" class="block py-2 text-slate-700 hover:text-slate-900">Vantage</a>
+      <a href="/shelfkeep.html" class="block py-2 text-slate-700 hover:text-slate-900">ShelfKeep</a>
+      <a href="/services.html" class="block py-2 text-slate-700 hover:text-slate-900">Services</a>
+      <a href="/signals.html" class="block py-2 text-slate-700 hover:text-slate-900">Signals</a>
+      <a href="/about.html" class="block py-2 text-slate-700 hover:text-slate-900">About</a>
+      <a href="/insights/" class="block py-2 text-slate-700 hover:text-slate-900">Insights</a>
+      <a href="/scorecard.html" class="block py-2 text-slate-700 hover:text-slate-900">Retail Data Scorecard</a>
+      <a href="/roi.html" class="block py-2 text-slate-700 hover:text-slate-900">ROI calculator</a>
+      <a href="/#contact" class="block py-2 text-slate-700 hover:text-slate-900">Contact</a>
+      <a href="https://calendar.app.google/cm4nGc9spB4UnLk68" target="_blank" rel="noopener" class="mt-2 inline-block btn btn-navy btn-sm">Book a call</a>
+    </div>
   </header>
   <main class="mx-auto max-w-3xl px-5 py-16 sm:py-20">
     <a href="../" class="text-sm font-semibold text-[#1B2A4A] hover:underline">&larr; All Insights</a>
@@ -29,5 +54,43 @@
     </section>
     <p class="mt-10 text-sm text-slate-600">Related: <a href="../walmart-supplier-analytics/" class="font-semibold text-[#1B2A4A] underline">Walmart supplier analytics</a> and <a href="../../services.html" class="font-semibold text-[#1B2A4A] underline">Navaark services</a>.</p>
   </main>
+  <footer class="site-footer">
+    <div class="mx-auto max-w-6xl px-5 py-12 grid gap-10 sm:grid-cols-3">
+      <div>
+        <a href="/" class="flex items-center gap-2 font-extrabold tracking-tight text-lg text-slate-900"><img src="/logo.png" class="h-8 w-8 rounded-md" alt="" /> Navaark</a>
+        <p class="mt-3 text-sm text-slate-500 max-w-xs">We help CPG brands sell more.</p>
+        <p class="mt-4 text-sm text-slate-500"><a href="mailto:Geetha@navaark.com">Geetha@navaark.com</a><br /><a href="tel:+14252089790">(425) 208-9790</a></p>
+      </div>
+      <div class="text-sm">
+        <p class="font-semibold text-slate-900">Site</p>
+        <ul class="mt-3 space-y-2 text-slate-500">
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/services.html">Services</a></li>
+          <li><a href="/vantage.html">Vantage</a></li>
+          <li><a href="/shelfkeep.html">ShelfKeep</a></li>
+          <li><a href="/signals.html">Signals</a></li>
+          <li><a href="/scorecard.html">Scorecard</a></li>
+          <li><a href="/roi.html">ROI calculator</a></li>
+          <li><a href="/insights/">Insights</a></li>
+          <li><a href="https://calendar.app.google/cm4nGc9spB4UnLk68" target="_blank" rel="noopener">Book a call</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="text-sm">
+        <p class="font-semibold text-slate-900">Legal</p>
+        <ul class="mt-3 space-y-2 text-slate-500">
+          <li><a href="/privacy.html">Privacy</a></li>
+          <li><a href="/terms.html">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-slate-200">
+      <div class="mx-auto max-w-6xl px-5 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400 text-center sm:text-left">
+        <span>&copy; <span id="yr"></span> Navaark. All rights reserved.</span>
+        <span>Navaark is an independent advisory practice and is not affiliated with, sponsored by, or endorsed by Walmart Inc. or Costco Wholesale Corporation</span>
+      </div>
+    </div>
+  </footer>
+  <script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
 </body>
 </html>
