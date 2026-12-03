@@ -211,13 +211,13 @@
     <h1>Keep your shelf. Keep your doors.</h1>
     <p class="tagline">We watch the doors that are close to being lost, and we tell you what to do this week to keep them.</p>
     <div class="sample-note" id="sample-note">
-      <strong>Sample data.</strong> This page uses sample data for Cedar Creek Snacks, a small brand in 90 doors. It shows the framework we use. We put your numbers in to show your doors. The memo scales to your door count.
+      <strong>Sample data.</strong> This page uses sample data for Summit Ridge Foods, a national brand in 10,000 doors. It shows the framework we use. We put your numbers in to show your doors. The memo scales to your door count.
     </div>
     <p class="sample-sales" id="sample-sales">Total sample sales: <strong>$0.39 million over 26 weeks</strong>. Brand shown: Cedar Creek Snacks, a food and beverage brand.</p>
     <div class="scale-switch" role="group" aria-label="Sample scale">
       <span class="flabel">Sample scale</span>
-      <button type="button" class="filter-btn" data-scale="small" aria-pressed="true">Small scale - 90 doors</button>
-      <button type="button" class="filter-btn" data-scale="national" aria-pressed="false">National scale - 10,000 doors</button>
+      <button type="button" class="filter-btn" data-scale="small" aria-pressed="false">Small scale - 90 doors</button>
+      <button type="button" class="filter-btn" data-scale="national" aria-pressed="true">National scale - 10,000 doors</button>
     </div>
   </header>
 
@@ -505,15 +505,19 @@
       riskNote: "7 percent of doors. Below the bar for 4 weeks or more.",
       velocity: "30", skus: "3 of 12",
       skusSub: "Three of the twelve products are slow in too many stores. Tap a column name to sort.",
-      channels: ["Walmart", "Target", "Kroger", "Whole Foods", "Sprouts", "Costco", "CVS"],
+      channels: ["Walmart", "Target", "Kroger", "Whole Foods", "Sprouts", "Costco", "CVS", "Publix", "H-E-B", "Wegmans", "Sam's Club"],
       health: [
-        ["Walmart", 4200, 30, 310, "7%"],
-        ["Target", 1900, 29, 140, "7%"],
-        ["Kroger", 1300, 30, 95, "7%"],
-        ["Whole Foods", 500, 29, 35, "7%"],
-        ["Sprouts", 400, 27, 30, "8%"],
-        ["Costco", 600, 30, 55, "9%"],
-        ["CVS", 1100, 29, 55, "5%"]
+        ["Walmart", 3800, 31, 280, "7%"],
+        ["Target", 1800, 28, 133, "7%"],
+        ["Kroger", 1200, 30, 88, "7%"],
+        ["Whole Foods", 450, 29, 32, "7%"],
+        ["Sprouts", 350, 28, 26, "7%"],
+        ["Costco", 600, 28, 55, "9%"],
+        ["CVS", 1000, 30, 50, "5%"],
+        ["Publix", 450, 30, 32, "7%"],
+        ["H-E-B", 150, 30, 11, "7%"],
+        ["Wegmans", 50, 30, 3, "6%"],
+        ["Sam's Club", 150, 30, 10, "7%"]
       ],
       stores: [
         ["Bentonville, AR", "Walmart", 22, "Down", 9, "High", "Talk to the buyer about this store"],
@@ -624,7 +628,7 @@
   document.querySelectorAll(".scale-switch [data-scale]").forEach(function (btn) {
     btn.addEventListener("click", function () { renderScale(btn.getAttribute("data-scale")); });
   });
-  var startScale = "small";
+  var startScale = "national";
   try {
     var q = new URLSearchParams(window.location.search).get("scale");
     if (q === "national" || q === "small") startScale = q;

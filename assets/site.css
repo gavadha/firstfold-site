@@ -52,9 +52,9 @@ h1, h2, h3 { color: var(--ink); }
   color: var(--muted);
 }
 
-.section { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+.section { padding-top: 2.5rem; padding-bottom: 2.5rem; }
 @media (min-width: 1024px) {
-  .section { padding-top: 4.5rem; padding-bottom: 4.5rem; }
+  .section { padding-top: 3rem; padding-bottom: 3rem; }
 }
 
 .section-head { max-width: 48rem; margin-left: auto; margin-right: auto; text-align: center; }
@@ -164,6 +164,21 @@ h1, h2, h3 { color: var(--ink); }
   box-shadow: var(--shadow);
 }
 .diagram-box-scattered { background: var(--bg-soft); border-style: dashed; }
+.diagram-flow { display: flex; flex-direction: column; gap: 0.75rem; }
+.diagram-row { display: flex; align-items: center; }
+.diagram-line { display: none; }
+@media (min-width: 1024px) {
+  .diagram-line { display: block; flex: 1; min-width: 1.5rem; height: 2px; background: #CBD5E1; transform-origin: left center; }
+  .diagram-row-1 .diagram-line { transform: rotate(4deg); }
+  .diagram-row-2 .diagram-line { transform: rotate(2deg); }
+  .diagram-row-4 .diagram-line { transform: rotate(-2deg); }
+  .diagram-row-5 .diagram-line { transform: rotate(-4deg); }
+}
+.diagram-box-1 { transform: rotate(-1.2deg); background: #F1F5F9; }
+.diagram-box-2 { transform: rotate(0.8deg); background: #FAFAF9; }
+.diagram-box-3 { transform: rotate(-0.6deg); background: #F8FAFC; }
+.diagram-box-4 { transform: rotate(1deg); background: #F1F5F9; }
+.diagram-box-5 { transform: rotate(-0.9deg); background: #FAFAF9; }
 .diagram-panel {
   border: 2px solid var(--green);
   border-radius: var(--radius);
