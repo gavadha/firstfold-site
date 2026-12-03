@@ -95,7 +95,7 @@
   <section class="section mx-auto max-w-4xl px-5">
     <div class="section-head">
       <h2>Why this order.</h2>
-      <p class="text-lg text-slate-600">Deduction agents are proven. Other companies have built them with named customers and real money recovered. But no one has proven an agent that stops OTIF fines before they happen. Everyone gets the money back after the fine posts. That gap is what these agents close. We start with the job that has the clearest proof, the fastest payback, and data we can already reach.</p>
+      <p class="text-lg text-slate-600">We start with the job that has the clearest proof, the fastest payback, and data we can already reach.</p>
     </div>
   </section>
 
@@ -122,7 +122,7 @@
         <h3 class="mt-2 text-lg">2. Velocity alert agent</h3>
         <p><strong class="text-slate-800">Watches:</strong> velocity by store, by SKU, and by region, week over week, from every channel joined in one view.</p>
         <p class="mt-2"><strong class="text-slate-800">Does:</strong> flags a door falling for 3 weeks, a SKU going quiet in a chain, and a region dropping against its own baseline. Writes the line for the weekly memo.</p>
-        <p class="mt-2"><strong class="text-slate-800">You approve:</strong> nothing. It takes no outside action. It only writes and alerts. You decide what to do.</p>
+        <p class="mt-2"><strong class="text-slate-800">You approve:</strong> nothing.</p>
         <p class="mt-2"><strong class="text-slate-800">Needs:</strong> sales by store and SKU from every channel you sell in.</p>
         <p class="mt-2"><strong class="text-slate-800">Tested:</strong> backtest on 12 months of your history. It must have flagged the doors that actually got cut at the last reset, and stayed quiet otherwise.</p>
       </div>
@@ -145,7 +145,7 @@
         <p class="mt-2"><strong class="text-slate-800">You approve:</strong> any change to a shipment, and every dispute filing.</p>
         <p class="mt-2"><strong class="text-slate-800">Needs:</strong> purchase orders with must arrive by date, DC, and quantity, plus shipment records, carrier scans, and ASN logs. This comes from your ERP or 3PL, not from a portal.</p>
         <p class="mt-2"><strong class="text-slate-800">Tested:</strong> backtest on a year of purchase orders and fines. Would it have flagged the orders that got fined, and stayed quiet on the ones that shipped fine?</p>
-        <p class="mt-2"><strong class="text-slate-800">Plain truth:</strong> the dispute half runs on data we can already reach. The prevention half needs a new data feed from each brand, and no one has proven prevention yet.</p>
+        <p class="mt-2"><strong class="text-slate-800">Plain truth:</strong> the dispute half runs on data we can already reach. The prevention half needs a new data feed from each brand.</p>
       </div>
 
       <div class="card">
@@ -163,36 +163,9 @@
         <h3 class="mt-2 text-lg">6. Broker report joining agent</h3>
         <p><strong class="text-slate-800">Watches:</strong> the gap between what the broker reports and what the portals show.</p>
         <p class="mt-2"><strong class="text-slate-800">Does:</strong> takes the broker's spreadsheet, joins it to the portal data by store and SKU, and flags every mismatch: doors the broker says are selling that are not, SKUs the broker lists that the portal does not, and sales the broker claims that the portal cannot see.</p>
-        <p class="mt-2"><strong class="text-slate-800">You approve:</strong> nothing. It only reports the mismatch. You take it to the broker.</p>
+        <p class="mt-2"><strong class="text-slate-800">You approve:</strong> nothing.</p>
         <p class="mt-2"><strong class="text-slate-800">Needs:</strong> the broker's report in whatever format it arrives in, plus the portal data.</p>
         <p class="mt-2"><strong class="text-slate-800">Tested:</strong> on one quarter of broker reports. Count the mismatches it finds, and you confirm which ones are real and which ones are format noise.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- HOW EVERY AGENT GETS TESTED -->
-  <section class="section bg-slate-50 border-y border-slate-100">
-    <div class="mx-auto max-w-4xl px-5">
-      <div class="section-head">
-        <h2>How every agent gets tested before you rely on it.</h2>
-      </div>
-      <div class="mt-10 grid sm:grid-cols-2 gap-4">
-        <div class="card">
-          <h3 class="text-lg">1. Shadow mode first.</h3>
-          <p>The agent runs for at least one full cycle, and a human checks every output. Nothing files, sends, or changes a shipment until the accuracy record is proven.</p>
-        </div>
-        <div class="card">
-          <h3 class="text-lg">2. Backtest on history.</h3>
-          <p>Every agent is tested against at least 12 months of your own past data, with known outcomes. Would it have caught the real events and stayed quiet on the false ones?</p>
-        </div>
-        <div class="card">
-          <h3 class="text-lg">3. Approval gates stay on.</h3>
-          <p>Filing a dispute, changing a shipment, or talking to a buyer always needs a human yes. The agent earns the right to act alone by being right, repeatedly, in shadow mode. It does not get it by default.</p>
-        </div>
-        <div class="card">
-          <h3 class="text-lg">4. An audit log on everything.</h3>
-          <p>Every action the agent takes, every draft it writes, and every approval is logged with the data it used. If a dispute goes wrong, you can see exactly what the agent saw and why it acted.</p>
-        </div>
       </div>
     </div>
   </section>
