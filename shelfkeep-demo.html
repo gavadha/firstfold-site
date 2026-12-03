@@ -114,6 +114,12 @@
   @media (prefers-color-scheme: dark){ .filter-btn[aria-pressed="true"]{ background:var(--amber); border-color:var(--amber); color:#1a1200; } }
   .count-line{ font-size:13.5px; color:var(--muted); margin:10px 0 0; }
 
+  /* Scale switch (small vs national sample) */
+  .scale-switch{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:14px; }
+  .scale-switch .flabel{ font-size:13px; font-weight:700; color:#f5c26b; text-transform:uppercase; letter-spacing:.05em; margin-right:2px; }
+  .scale-switch .filter-btn{ background:transparent; color:#fff; border-color:rgba(255,255,255,.45); }
+  .scale-switch .filter-btn[aria-pressed="true"]{ background:var(--amber); border-color:var(--amber); color:#fff; }
+
   /* Chart */
   .chart-wrap{ width:100%; }
   svg.chart{ width:100%; height:auto; display:block; }
@@ -210,32 +216,37 @@
     <p class="brand">ShelfKeep by Navaark</p>
     <h1>Keep your shelf. Keep your doors.</h1>
     <p class="tagline">We watch the doors that are close to being lost, and we tell you what to do this week to keep them.</p>
-    <div class="sample-note">
-      <strong>Sample data.</strong> This page uses sample data for Golden Hour Snacks, a mid-size example. It shows the framework we use. We put your numbers in to show your doors. The memo scales to your door count.
+    <div class="sample-note" id="sample-note">
+      <strong>Sample data.</strong> This page uses sample data for Cedar Creek Snacks, a small brand in 90 doors. It shows the framework we use. We put your numbers in to show your doors. The memo scales to your door count.
     </div>
-    <p class="sample-sales">Total sample sales: <strong>$11.28 million</strong>. Brand shown: Golden Hour Snacks, a food and beverage brand.</p>
+    <p class="sample-sales" id="sample-sales">Total sample sales: <strong>$0.39 million over 26 weeks</strong>. Brand shown: Cedar Creek Snacks, a food and beverage brand.</p>
+    <div class="scale-switch" role="group" aria-label="Sample scale">
+      <span class="flabel">Sample scale</span>
+      <button type="button" class="filter-btn" data-scale="small" aria-pressed="true">Small scale - 90 doors</button>
+      <button type="button" class="filter-btn" data-scale="national" aria-pressed="false">National scale - 10,000 doors</button>
+    </div>
   </header>
 
   <!-- 2. KPI cards -->
   <div class="kpis" role="list" aria-label="Key numbers">
     <div class="kpi" role="listitem">
       <p class="label">Total doors</p>
-      <p class="value">1,240</p>
+      <p class="value" id="kpi-doors">90</p>
       <p class="note">Stores that carry the brand today.</p>
     </div>
     <div class="kpi risk" role="listitem">
       <p class="label">Doors at risk</p>
-      <p class="value">87</p>
-      <p class="note">7 percent of doors. Below the bar for 4 weeks or more.</p>
+      <p class="value" id="kpi-risk">7</p>
+      <p class="note" id="kpi-risk-note">8 percent of doors. Below the bar for 4 weeks or more.</p>
     </div>
     <div class="kpi bar" role="listitem">
       <p class="label">Average velocity</p>
-      <p class="value">42</p>
-      <p class="note">Units per store per week. The bar is 35.</p>
+      <p class="value" id="kpi-velocity">29</p>
+      <p class="note">Units per store per week. The bar is 25.</p>
     </div>
     <div class="kpi" role="listitem">
       <p class="label">SKUs at risk</p>
-      <p class="value">3 of 8</p>
+      <p class="value" id="kpi-skus">1 of 4</p>
       <p class="note">Products that are slow in too many stores.</p>
     </div>
     <div class="kpi" role="listitem">
@@ -262,60 +273,37 @@
             <th scope="col" class="num"><button class="sort" type="button" data-sort>Share at risk</button></th>
           </tr>
         </thead>
-        <tbody>
-          <tr>
-            <td data-label="Channel">Walmart</td>
-            <td data-label="Doors" class="num" data-val="520">520</td>
-            <td data-label="Average velocity" class="num" data-val="44">44</td>
-            <td data-label="Doors below the bar" class="num" data-val="41">41</td>
-            <td data-label="Share at risk" class="num" data-val="8">8%</td>
-          </tr>
-          <tr>
-            <td data-label="Channel">Target</td>
-            <td data-label="Doors" class="num" data-val="310">310</td>
-            <td data-label="Average velocity" class="num" data-val="39">39</td>
-            <td data-label="Doors below the bar" class="num" data-val="22">22</td>
-            <td data-label="Share at risk" class="num" data-val="7">7%</td>
-          </tr>
-          <tr>
-            <td data-label="Channel">Regional grocery</td>
-            <td data-label="Doors" class="num" data-val="410">410</td>
-            <td data-label="Average velocity" class="num" data-val="41">41</td>
-            <td data-label="Doors below the bar" class="num" data-val="24">24</td>
-            <td data-label="Share at risk" class="num" data-val="6">6%</td>
-          </tr>
+        <tbody id="health-body">
         </tbody>
       </table>
-      <p class="count-line">Velocity is units per store per week. The bar is 35 in every channel.</p>
+      <p class="count-line">Velocity is units per store per week. The bar is 25 in every channel.</p>
     </div>
   </section>
 
   <!-- 4. Velocity trend chart -->
   <section aria-labelledby="trend-h">
     <h2 id="trend-h">Velocity trend, last 12 weeks</h2>
-    <p class="sub">Sample data. Total velocity per store per week, against the bar of 35 that the buyer watches. Sales dipped in weeks 7 and 8, then came back up.</p>
+    <p class="sub">Sample data. Total velocity per store per week, against the bar of 25 that the buyer watches. Sales dipped in weeks 7 and 8, then came back up.</p>
     <div class="card">
       <div class="chart-wrap">
-        <svg class="chart" viewBox="0 0 720 300" role="img" aria-label="Line chart of sample velocity per store per week over 12 weeks. Values run from 38 to 45, dip to 38 in weeks 7 and 8, and recover to 43 by week 12. The buyer bar is 35.">
-          <!-- plot area: x from 56 to 700, y for value v: y = 260 - (v-30)*16 ; v=30 -> 260, v=50 -> -60 clamp; use scale: v=30 y=252, v=48 y=36 -->
-          <!-- gridlines at 35, 40, 45 -->
-          <line x1="56" y1="192" x2="700" y2="192" stroke="var(--line)" stroke-width="1"/>
+        <svg class="chart" viewBox="0 0 720 300" role="img" aria-label="Line chart of sample velocity per store per week over 12 weeks. Values run from 27 to 33, dip to 27 in weeks 7 and 8, and recover to 32 by week 12. The buyer bar is 25.">
+          <!-- plot area: x from 56 to 700, y for value v: y = 252 - (v-15)*12 -->
+          <!-- gridlines at 25, 30 -->
           <line x1="56" y1="132" x2="700" y2="132" stroke="var(--line)" stroke-width="1"/>
           <line x1="56" y1="72" x2="700" y2="72" stroke="var(--line)" stroke-width="1"/>
-          <text x="48" y="196" text-anchor="end" font-size="12" fill="var(--muted)">35</text>
-          <text x="48" y="136" text-anchor="end" font-size="12" fill="var(--muted)">40</text>
-          <text x="48" y="76" text-anchor="end" font-size="12" fill="var(--muted)">45</text>
-          <!-- bar line at 35 -->
-          <line x1="56" y1="192" x2="700" y2="192" stroke="#D97706" stroke-width="2.5" stroke-dasharray="7 5"/>
-          <text x="700" y="182" text-anchor="end" font-size="12" font-weight="700" fill="#D97706">Bar: 35</text>
-          <!-- velocity line: points wk1..12 x=56+ (i-1)*58.5 approx -->
+          <text x="48" y="136" text-anchor="end" font-size="12" fill="var(--muted)">25</text>
+          <text x="48" y="76" text-anchor="end" font-size="12" fill="var(--muted)">30</text>
+          <!-- bar line at 25 -->
+          <line x1="56" y1="132" x2="700" y2="132" stroke="#D97706" stroke-width="2.5" stroke-dasharray="7 5"/>
+          <text x="700" y="122" text-anchor="end" font-size="12" font-weight="700" fill="#D97706">Bar: 25</text>
+          <!-- velocity line: values 29,30,31,32,33,30,27,27,29,30,31,32 -->
           <polyline fill="none" stroke="#2f5b8f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"
-            points="56,120 115,108 173,96 232,84 290,72 349,108 407,156 466,156 524,132 583,120 641,108 700,96"/>
+            points="56,84 115,72 173,60 232,48 290,36 349,72 407,108 466,108 524,84 583,72 641,60 700,48"/>
           <g fill="#2f5b8f">
-            <circle cx="56" cy="120" r="4"/><circle cx="115" cy="108" r="4"/><circle cx="173" cy="96" r="4"/>
-            <circle cx="232" cy="84" r="4"/><circle cx="290" cy="72" r="4"/><circle cx="349" cy="108" r="4"/>
-            <circle cx="407" cy="156" r="4"/><circle cx="466" cy="156" r="4"/><circle cx="524" cy="132" r="4"/>
-            <circle cx="583" cy="120" r="4"/><circle cx="641" cy="108" r="4"/><circle cx="700" cy="96" r="4"/>
+            <circle cx="56" cy="84" r="4"/><circle cx="115" cy="72" r="4"/><circle cx="173" cy="60" r="4"/>
+            <circle cx="232" cy="48" r="4"/><circle cx="290" cy="36" r="4"/><circle cx="349" cy="72" r="4"/>
+            <circle cx="407" cy="108" r="4"/><circle cx="466" cy="108" r="4"/><circle cx="524" cy="84" r="4"/>
+            <circle cx="583" cy="72" r="4"/><circle cx="641" cy="60" r="4"/><circle cx="700" cy="48" r="4"/>
           </g>
           <g font-size="12" fill="var(--muted)" text-anchor="middle">
             <text x="56" y="282">Wk 1</text><text x="115" y="282">Wk 2</text><text x="173" y="282">Wk 3</text>
@@ -323,13 +311,13 @@
             <text x="407" y="282">Wk 7</text><text x="466" y="282">Wk 8</text><text x="524" y="282">Wk 9</text>
             <text x="583" y="282">Wk 10</text><text x="641" y="282">Wk 11</text><text x="700" y="282">Wk 12</text>
           </g>
-          <text x="407" y="176" text-anchor="middle" font-size="12" font-weight="700" fill="#B42318">38</text>
-          <text x="700" y="84" text-anchor="end" font-size="12" font-weight="700" fill="var(--ink)">43</text>
+          <text x="407" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#B42318">27</text>
+          <text x="700" y="36" text-anchor="end" font-size="12" font-weight="700" fill="var(--ink)">32</text>
         </svg>
       </div>
       <div class="legend">
         <span><span class="swatch line"></span> Velocity per store per week</span>
-        <span><span class="swatch barline"></span> Buyer bar: 35</span>
+        <span><span class="swatch barline"></span> Buyer bar: 25</span>
         <span>Sample data</span>
       </div>
     </div>
@@ -338,13 +326,8 @@
   <!-- 5. Stores at risk -->
   <section aria-labelledby="stores-h">
     <h2 id="stores-h">Stores at risk</h2>
-    <p class="sub">Every store here is below the bar of 35. Tap a column name to sort. Use the buttons to see one channel at a time.</p>
-    <div class="filter-row" role="group" aria-label="Filter stores by channel">
-      <span class="flabel" id="filter-label">Channel</span>
-      <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All channels</button>
-      <button type="button" class="filter-btn" data-filter="Walmart" aria-pressed="false">Walmart</button>
-      <button type="button" class="filter-btn" data-filter="Target" aria-pressed="false">Target</button>
-      <button type="button" class="filter-btn" data-filter="Regional grocery" aria-pressed="false">Regional grocery</button>
+    <p class="sub">Every store here is below the bar of 25. Tap a column name to sort. Use the buttons to see one channel at a time.</p>
+    <div class="filter-row" id="store-filters" role="group" aria-label="Filter stores by channel">
     </div>
     <div class="card">
       <table class="sortable responsive" id="stores-table">
@@ -359,82 +342,10 @@
             <th scope="col"><button class="sort" type="button" data-sort>What to do</button></th>
           </tr>
         </thead>
-        <tbody>
-          <tr data-channel="Walmart">
-            <td data-label="Store">Bentonville, AR</td>
-            <td data-label="Channel">Walmart</td>
-            <td data-label="Velocity" class="num" data-val="22">22</td>
-            <td data-label="Trend"><span class="trend-down">Down</span></td>
-            <td data-label="Weeks of supply" class="num" data-val="9">9</td>
-            <td data-label="Risk"><span class="pill high">High</span></td>
-            <td data-label="What to do">Talk to the buyer about this store</td>
-          </tr>
-          <tr data-channel="Walmart">
-            <td data-label="Store">Rogers, AR</td>
-            <td data-label="Channel">Walmart</td>
-            <td data-label="Velocity" class="num" data-val="18">18</td>
-            <td data-label="Trend"><span class="trend-down">Down</span></td>
-            <td data-label="Weeks of supply" class="num" data-val="11">11</td>
-            <td data-label="Risk"><span class="pill high">High</span></td>
-            <td data-label="What to do">Stop shipping this product here</td>
-          </tr>
-          <tr data-channel="Walmart">
-            <td data-label="Store">Springdale, AR</td>
-            <td data-label="Channel">Walmart</td>
-            <td data-label="Velocity" class="num" data-val="27">27</td>
-            <td data-label="Trend"><span class="trend-flat">Flat</span></td>
-            <td data-label="Weeks of supply" class="num" data-val="8">8</td>
-            <td data-label="Risk"><span class="pill watch">Watch</span></td>
-            <td data-label="What to do">Fund a markdown here</td>
-          </tr>
-          <tr data-channel="Walmart">
-            <td data-label="Store">Fayetteville, AR</td>
-            <td data-label="Channel">Walmart</td>
-            <td data-label="Velocity" class="num" data-val="31">31</td>
-            <td data-label="Trend"><span class="trend-down">Down</span></td>
-            <td data-label="Weeks of supply" class="num" data-val="7">7</td>
-            <td data-label="Risk"><span class="pill watch">Watch</span></td>
-            <td data-label="What to do">Talk to the buyer about this store</td>
-          </tr>
-          <tr data-channel="Target">
-            <td data-label="Store">Tulsa, OK</td>
-            <td data-label="Channel">Target</td>
-            <td data-label="Velocity" class="num" data-val="24">24</td>
-            <td data-label="Trend"><span class="trend-down">Down</span></td>
-            <td data-label="Weeks of supply" class="num" data-val="10">10</td>
-            <td data-label="Risk"><span class="pill high">High</span></td>
-            <td data-label="What to do">Fund a markdown here</td>
-          </tr>
-          <tr data-channel="Target">
-            <td data-label="Store">Little Rock, AR</td>
-            <td data-label="Channel">Target</td>
-            <td data-label="Velocity" class="num" data-val="29">29</td>
-            <td data-label="Trend"><span class="trend-flat">Flat</span></td>
-            <td data-label="Weeks of supply" class="num" data-val="6">6</td>
-            <td data-label="Risk"><span class="pill watch">Watch</span></td>
-            <td data-label="What to do">Talk to the buyer about this store</td>
-          </tr>
-          <tr data-channel="Regional grocery">
-            <td data-label="Store">Dallas, TX</td>
-            <td data-label="Channel">Regional grocery</td>
-            <td data-label="Velocity" class="num" data-val="20">20</td>
-            <td data-label="Trend"><span class="trend-down">Down</span></td>
-            <td data-label="Weeks of supply" class="num" data-val="9">9</td>
-            <td data-label="Risk"><span class="pill high">High</span></td>
-            <td data-label="What to do">Stop shipping this product here</td>
-          </tr>
-          <tr data-channel="Regional grocery">
-            <td data-label="Store">Houston, TX</td>
-            <td data-label="Channel">Regional grocery</td>
-            <td data-label="Velocity" class="num" data-val="33">33</td>
-            <td data-label="Trend"><span class="trend-flat">Flat</span></td>
-            <td data-label="Weeks of supply" class="num" data-val="6">6</td>
-            <td data-label="Risk"><span class="pill watch">Watch</span></td>
-            <td data-label="What to do">Fund a markdown here</td>
-          </tr>
+        <tbody id="stores-body">
         </tbody>
       </table>
-      <p class="count-line" id="stores-count">Showing 8 stores.</p>
+      <p class="count-line" id="stores-count">Showing 7 stores.</p>
       <p class="count-line">Velocity is units per store per week. Weeks of supply is stock on hand at the current rate of sale.</p>
     </div>
   </section>
@@ -442,7 +353,7 @@
   <!-- 6. SKUs at risk -->
   <section aria-labelledby="skus-h">
     <h2 id="skus-h">SKUs at risk</h2>
-    <p class="sub">Three of the eight products are slow in too many stores. Tap a column name to sort.</p>
+    <p class="sub" id="skus-sub">One of the four products is slow in too many stores. Tap a column name to sort.</p>
     <div class="card">
       <table class="sortable responsive" id="skus-table">
         <thead>
@@ -453,25 +364,7 @@
             <th scope="col"><button class="sort" type="button" data-sort>What to do</button></th>
           </tr>
         </thead>
-        <tbody>
-          <tr>
-            <td data-label="Product">Honey Oat Bar</td>
-            <td data-label="Doors below the bar" class="num" data-val="214">214</td>
-            <td data-label="What we see">Slow in the south</td>
-            <td data-label="What to do">Stop shipping to the slowest 23 stores</td>
-          </tr>
-          <tr>
-            <td data-label="Product">Cocoa Crunch</td>
-            <td data-label="Doors below the bar" class="num" data-val="96">96</td>
-            <td data-label="What we see">Velocity falling for 6 weeks</td>
-            <td data-label="What to do">Fund a markdown in 40 stores</td>
-          </tr>
-          <tr>
-            <td data-label="Product">Sea Salt Caramel</td>
-            <td data-label="Doors below the bar" class="num" data-val="58">58</td>
-            <td data-label="What we see">Short dated lots in 12 stores</td>
-            <td data-label="What to do">Ask the buyer to move stock to faster stores</td>
-          </tr>
+        <tbody id="skus-body">
         </tbody>
       </table>
       <p class="count-line">Moving stock is the retailer call, not the brand call. We write the ask. You take it to the buyer.</p>
@@ -482,35 +375,7 @@
   <section aria-labelledby="week-h">
     <h2 id="week-h">What to do this week</h2>
     <p class="sub">Four moves. Do these before the next weekly memo.</p>
-    <div class="actions">
-      <div class="action">
-        <div class="n" aria-hidden="true">1</div>
-        <div>
-          <h3>Call the buyer about the 12 worst stores</h3>
-          <p>Do this before the reset. Show the buyer the plan for each store, not just the low number.</p>
-        </div>
-      </div>
-      <div class="action">
-        <div class="n" aria-hidden="true">2</div>
-        <div>
-          <h3>Fund a markdown in 40 stores</h3>
-          <p>Use it where Cocoa Crunch is slow. A small cut now is better than a lost door at the reset.</p>
-        </div>
-      </div>
-      <div class="action">
-        <div class="n" aria-hidden="true">3</div>
-        <div>
-          <h3>Stop shipping Honey Oat Bar to the slowest 23 stores</h3>
-          <p>More stock will not fix a slow store. It only adds weeks of supply.</p>
-        </div>
-      </div>
-      <div class="action">
-        <div class="n" aria-hidden="true">4</div>
-        <div>
-          <h3>Ask the buyer to move short dated stock</h3>
-          <p>Sea Salt Caramel in slow stores will not sell in time. Ask the buyer to move it to faster stores.</p>
-        </div>
-      </div>
+    <div class="actions" id="actions-body">
     </div>
     <div class="price">
       <p class="amount">Included with Vantage by Navaark</p>
@@ -601,24 +466,178 @@
     });
   });
 
-  // Channel filter for the stores table.
-  var filterBtns = document.querySelectorAll(".filter-btn");
+  // Two sample scales: small (90 doors) and national (10,000 doors).
+  // All figures are fictional sample data. Velocity is units per store
+  // per week. The bar is 25 at both scales. Doors at risk are the doors
+  // below the bar for 4 weeks or more. Channel velocity comes from the
+  // Vantage demo: small 29 and national 30 units per store per week.
+  var SCALES = {
+    small: {
+      brand: "Cedar Creek Snacks",
+      brandDesc: "a small brand in 90 doors",
+      salesHtml: 'Total sample sales: <strong>$0.39 million over 26 weeks</strong>. Brand shown: Cedar Creek Snacks, a food and beverage brand.',
+      doors: "90", risk: "7",
+      riskNote: "8 percent of doors. Below the bar for 4 weeks or more.",
+      velocity: "29", skus: "1 of 4",
+      skusSub: "One of the four products is slow in too many stores. Tap a column name to sort.",
+      channels: ["Walmart", "Sprouts"],
+      health: [
+        ["Walmart", 62, 30, 5, "8%"],
+        ["Sprouts", 28, 26, 2, "7%"]
+      ],
+      stores: [
+        ["Bentonville, AR", "Walmart", 22, "Down", 9, "High", "Talk to the buyer about this store"],
+        ["Rogers, AR", "Walmart", 18, "Down", 11, "High", "Stop shipping this product here"],
+        ["Springdale, AR", "Walmart", 21, "Flat", 8, "Watch", "Fund a markdown here"],
+        ["Fayetteville, AR", "Walmart", 24, "Down", 7, "Watch", "Talk to the buyer about this store"],
+        ["Tulsa, OK", "Sprouts", 19, "Down", 10, "High", "Fund a markdown here"],
+        ["Little Rock, AR", "Sprouts", 23, "Flat", 6, "Watch", "Talk to the buyer about this store"],
+        ["Dallas, TX", "Walmart", 20, "Down", 9, "High", "Stop shipping this product here"]
+      ],
+      skusRows: [
+        ["Honey Oat Bar", 5, "Slow in the south", "Stop shipping to the slowest 5 stores"]
+      ],
+      actions: [
+        ["Call the buyer about the 5 worst stores", "Do this before the reset. Show the buyer the plan for each store, not just the low number."],
+        ["Fund a markdown in 12 stores", "Use it where Cocoa Crunch is slow. A small cut now is better than a lost door at the reset."],
+        ["Stop shipping Honey Oat Bar to the slowest 5 stores", "More stock will not fix a slow store. It only adds weeks of supply."],
+        ["Ask the buyer to move short dated stock", "Sea Salt Caramel in slow stores will not sell in time. Ask the buyer to move it to faster stores."]
+      ],
+      countText: "Showing 7 stores."
+    },
+    national: {
+      brand: "Summit Ridge Foods",
+      brandDesc: "a national brand in 10,000 doors",
+      salesHtml: 'Total sample sales: <strong>$63.33 million over 52 weeks</strong>. Brand shown: Summit Ridge Foods, a food and beverage brand.',
+      doors: "10,000", risk: "720",
+      riskNote: "7 percent of doors. Below the bar for 4 weeks or more.",
+      velocity: "30", skus: "3 of 12",
+      skusSub: "Three of the twelve products are slow in too many stores. Tap a column name to sort.",
+      channels: ["Walmart", "Target", "Kroger", "Whole Foods", "Sprouts", "Costco", "CVS"],
+      health: [
+        ["Walmart", 4200, 30, 310, "7%"],
+        ["Target", 1900, 29, 140, "7%"],
+        ["Kroger", 1300, 30, 95, "7%"],
+        ["Whole Foods", 500, 29, 35, "7%"],
+        ["Sprouts", 400, 27, 30, "8%"],
+        ["Costco", 600, 30, 55, "9%"],
+        ["CVS", 1100, 29, 55, "5%"]
+      ],
+      stores: [
+        ["Bentonville, AR", "Walmart", 22, "Down", 9, "High", "Talk to the buyer about this store"],
+        ["Rogers, AR", "Walmart", 18, "Down", 11, "High", "Stop shipping this product here"],
+        ["Springdale, AR", "Walmart", 21, "Flat", 8, "Watch", "Fund a markdown here"],
+        ["Fayetteville, AR", "Walmart", 24, "Down", 7, "Watch", "Talk to the buyer about this store"],
+        ["Tulsa, OK", "Target", 19, "Down", 10, "High", "Fund a markdown here"],
+        ["Little Rock, AR", "Target", 23, "Flat", 6, "Watch", "Talk to the buyer about this store"],
+        ["Dallas, TX", "Kroger", 20, "Down", 9, "High", "Stop shipping this product here"],
+        ["Houston, TX", "Costco", 24, "Flat", 6, "Watch", "Fund a markdown here"]
+      ],
+      skusRows: [
+        ["Oat Bar Honey", 312, "Slow in the south", "Stop shipping to the slowest 60 stores"],
+        ["Oat Bar Cocoa", 188, "Velocity falling for 6 weeks", "Fund a markdown in 120 stores"],
+        ["Sparkling Water Lime", 96, "Short dated lots in 40 stores", "Ask the buyer to move stock to faster stores"]
+      ],
+      actions: [
+        ["Call the buyer about the 40 worst stores", "Do this before the reset. Show the buyer the plan for each store, not just the low number."],
+        ["Fund a markdown in 120 stores", "Use it where Oat Bar Cocoa is slow. A small cut now is better than a lost door at the reset."],
+        ["Stop shipping Oat Bar Honey to the slowest 60 stores", "More stock will not fix a slow store. It only adds weeks of supply."],
+        ["Ask the buyer to move short dated stock", "Sparkling Water Lime in slow stores will not sell in time. Ask the buyer to move it to faster stores."]
+      ],
+      countText: "Showing 8 stores. The table shows a sample of the 720 doors at risk."
+    }
+  };
+
   var storesTable = document.getElementById("stores-table");
   var storesCount = document.getElementById("stores-count");
-  filterBtns.forEach(function(btn){
-    btn.addEventListener("click", function(){
-      filterBtns.forEach(function(b){ b.setAttribute("aria-pressed","false"); });
-      btn.setAttribute("aria-pressed","true");
-      var f = btn.getAttribute("data-filter");
-      var shown = 0;
-      storesTable.querySelectorAll("tbody tr").forEach(function(row){
-        var match = (f === "all" || row.getAttribute("data-channel") === f);
-        row.style.display = match ? "" : "none";
-        if(match) shown++;
+
+  // Channel filter for the stores table. Rebuilt per scale.
+  function renderStoresFilter(channels) {
+    var wrap = document.getElementById("store-filters");
+    var html = '<span class="flabel" id="filter-label">Channel</span>' +
+      '<button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All channels</button>' +
+      channels.map(function (ch) {
+        return '<button type="button" class="filter-btn" data-filter="' + ch + '" aria-pressed="false">' + ch + "</button>";
+      }).join("");
+    wrap.innerHTML = html;
+    wrap.querySelectorAll(".filter-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        wrap.querySelectorAll(".filter-btn").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+        btn.setAttribute("aria-pressed", "true");
+        var f = btn.getAttribute("data-filter");
+        var shown = 0;
+        storesTable.querySelectorAll("tbody tr").forEach(function (row) {
+          var match = (f === "all" || row.getAttribute("data-channel") === f);
+          row.style.display = match ? "" : "none";
+          if (match) shown++;
+        });
+        storesCount.textContent = "Showing " + shown + (shown === 1 ? " store." : " stores.");
       });
-      storesCount.textContent = "Showing " + shown + (shown === 1 ? " store." : " stores.");
     });
+  }
+
+  function renderScale(scale) {
+    var s = SCALES[scale] || SCALES.small;
+    document.querySelectorAll(".scale-switch [data-scale]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-scale") === scale));
+    });
+    document.getElementById("sample-note").innerHTML =
+      "<strong>Sample data.</strong> This page uses sample data for " + s.brand + ", " + s.brandDesc +
+      ". It shows the framework we use. We put your numbers in to show your doors. The memo scales to your door count.";
+    document.getElementById("sample-sales").innerHTML = s.salesHtml;
+    document.getElementById("kpi-doors").textContent = s.doors;
+    document.getElementById("kpi-risk").textContent = s.risk;
+    document.getElementById("kpi-risk-note").textContent = s.riskNote;
+    document.getElementById("kpi-velocity").textContent = s.velocity;
+    document.getElementById("kpi-skus").textContent = s.skus;
+    document.getElementById("skus-sub").textContent = s.skusSub;
+    document.getElementById("health-body").innerHTML = s.health.map(function (r) {
+      return "<tr><td data-label=\"Channel\">" + r[0] + "</td>" +
+        "<td data-label=\"Doors\" class=\"num\" data-val=\"" + r[1] + "\">" + r[1].toLocaleString("en-US") + "</td>" +
+        "<td data-label=\"Average velocity\" class=\"num\" data-val=\"" + r[2] + "\">" + r[2] + "</td>" +
+        "<td data-label=\"Doors below the bar\" class=\"num\" data-val=\"" + r[3] + "\">" + r[3] + "</td>" +
+        "<td data-label=\"Share at risk\" class=\"num\" data-val=\"" + parseInt(r[4], 10) + "\">" + r[4] + "</td></tr>";
+    }).join("");
+    document.getElementById("stores-body").innerHTML = s.stores.map(function (r) {
+      var trend = r[3] === "Down" ? '<span class="trend-down">Down</span>' : '<span class="trend-flat">Flat</span>';
+      var pill = r[5] === "High" ? '<span class="pill high">High</span>' : '<span class="pill watch">Watch</span>';
+      return "<tr data-channel=\"" + r[1] + "\">" +
+        "<td data-label=\"Store\">" + r[0] + "</td><td data-label=\"Channel\">" + r[1] + "</td>" +
+        "<td data-label=\"Velocity\" class=\"num\" data-val=\"" + r[2] + "\">" + r[2] + "</td>" +
+        "<td data-label=\"Trend\">" + trend + "</td>" +
+        "<td data-label=\"Weeks of supply\" class=\"num\" data-val=\"" + r[4] + "\">" + r[4] + "</td>" +
+        "<td data-label=\"Risk\">" + pill + "</td>" +
+        "<td data-label=\"What to do\">" + r[6] + "</td></tr>";
+    }).join("");
+    document.getElementById("skus-body").innerHTML = s.skusRows.map(function (r) {
+      return "<tr><td data-label=\"Product\">" + r[0] + "</td>" +
+        "<td data-label=\"Doors below the bar\" class=\"num\" data-val=\"" + r[1] + "\">" + r[1] + "</td>" +
+        "<td data-label=\"What we see\">" + r[2] + "</td>" +
+        "<td data-label=\"What to do\">" + r[3] + "</td></tr>";
+    }).join("");
+    document.getElementById("actions-body").innerHTML = s.actions.map(function (a, i) {
+      return '<div class="action"><div class="n" aria-hidden="true">' + (i + 1) + "</div><div><h3>" + a[0] + "</h3><p>" + a[1] + "</p></div></div>";
+    }).join("");
+    renderStoresFilter(s.channels);
+    storesCount.textContent = s.countText;
+    try {
+      var url = new URL(window.location.href);
+      if (url.searchParams.get("scale") !== scale) {
+        url.searchParams.set("scale", scale);
+        window.history.replaceState(null, "", url.toString());
+      }
+    } catch (e) {}
+  }
+
+  document.querySelectorAll(".scale-switch [data-scale]").forEach(function (btn) {
+    btn.addEventListener("click", function () { renderScale(btn.getAttribute("data-scale")); });
   });
+  var startScale = "small";
+  try {
+    var q = new URLSearchParams(window.location.search).get("scale");
+    if (q === "national" || q === "small") startScale = q;
+  } catch (e) {}
+  renderScale(startScale);
 })();
 </script>
 </body>
