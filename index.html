@@ -135,24 +135,105 @@
       <div class="section-head">
         <h2>Your sales live in many places. No one sees the whole picture.</h2>
       </div>
-      <div class="mt-10 grid items-center gap-6 lg:grid-cols-[1fr_auto_1fr]">
-        <div class="diagram-flow">
-          <div class="diagram-row diagram-row-1"><span class="diagram-box diagram-box-scattered diagram-box-1">Retailer portals</span><span class="diagram-line" aria-hidden="true"></span></div>
-          <div class="diagram-row diagram-row-2"><span class="diagram-box diagram-box-scattered diagram-box-2 ml-8">Distributor sheets</span><span class="diagram-line" aria-hidden="true"></span></div>
-          <div class="diagram-row diagram-row-3"><span class="diagram-box diagram-box-scattered diagram-box-3">Spreadsheets</span><span class="diagram-line" aria-hidden="true"></span></div>
-          <div class="diagram-row diagram-row-4"><span class="diagram-box diagram-box-scattered diagram-box-4 ml-8">Online sales</span><span class="diagram-line" aria-hidden="true"></span></div>
-          <div class="diagram-row diagram-row-5"><span class="diagram-box diagram-box-scattered diagram-box-5">Invoices</span><span class="diagram-line" aria-hidden="true"></span></div>
-        </div>
-        <div class="flex items-center justify-center" aria-hidden="true">
-          <svg class="hidden lg:block h-12 w-12 text-[#15803D]" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 24h30" /><path d="M28 14l10 10-10 10" /></svg>
-          <svg class="block lg:hidden h-10 w-10 text-[#15803D]" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6v30" /><path d="M14 28l10 10 10-10" /></svg>
-        </div>
-        <div class="diagram-panel text-center">
-          <span class="mx-auto mb-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#15803D] text-white" aria-hidden="true"><svg class="h-5 w-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9" /></svg></span>
-          <p class="text-lg leading-snug">One view. Every channel. Every store. Every SKU.</p>
-          <svg class="mx-auto mt-4 h-9 w-32" viewBox="0 0 120 36" aria-hidden="true"><line x1="0" y1="34" x2="120" y2="34" stroke="#1B2A4A" stroke-width="2" stroke-linecap="round" /><rect x="6" y="24" width="14" height="10" rx="2" fill="#86EFAC" /><rect x="30" y="18" width="14" height="16" rx="2" fill="#4ADE80" /><rect x="54" y="21" width="14" height="13" rx="2" fill="#22C55E" /><rect x="78" y="12" width="14" height="22" rx="2" fill="#16A34A" /><rect x="102" y="5" width="14" height="29" rx="2" fill="#15803D" /></svg>
-          <p class="mt-3 text-sm font-semibold">Sales, velocity, stock, OTIF and deductions, in one place. Velocity means units sold per store per week. OTIF means your shipment arrived on time and in full.</p>
-        </div>
+      <div class="mt-10">
+      <svg class="h-auto w-full" role="img" aria-label="Five scattered data sources, retailer portals, distributor sheets, spreadsheets, online sales and invoices, flowing into one view that shows sales, velocity, stock, OTIF and deductions, and the next best action, in one place." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" font-family="Inter, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+        <defs>
+          <marker id="arrow-grey" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#94A3B8"/>
+          </marker>
+          <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563EB"/>
+          </marker>
+        </defs>
+
+        <!-- background -->
+        <rect x="0" y="0" width="1200" height="600" fill="#F8FAFC"/>
+
+        <!-- column labels -->
+        <text x="40" y="52" font-size="13" font-weight="700" letter-spacing="2.5" fill="#64748B">SCATTERED</text>
+        <text x="760" y="52" font-size="13" font-weight="700" letter-spacing="2.5" fill="#1B2A4A">ONE VIEW</text>
+
+        <!-- ===== LEFT: five source cards, evenly spaced, no overlap ===== -->
+        <!-- card 1: Retailer portals, y 96-152, centre 124 -->
+        <rect x="40" y="96" width="320" height="56" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+        <g stroke="#1B2A4A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M62 126 h24 v-6 l-3 -5 h-18 l-3 5 z"/>
+          <path d="M64 126 v12 M84 126 v12 M66 134 h16"/>
+        </g>
+        <text x="104" y="131" font-size="18" font-weight="600" fill="#1B2A4A">Retailer portals</text>
+
+        <!-- card 2: Distributor sheets, y 184-240, centre 212 -->
+        <rect x="40" y="184" width="320" height="56" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+        <g stroke="#1B2A4A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M64 198 h14 l6 6 v22 h-20 z"/>
+          <path d="M78 198 v6 h6"/>
+          <path d="M68 208 h12 M68 214 h12 M68 220 h8"/>
+        </g>
+        <text x="104" y="219" font-size="18" font-weight="600" fill="#1B2A4A">Distributor sheets</text>
+
+        <!-- card 3: Spreadsheets, y 272-328, centre 300 -->
+        <rect x="40" y="272" width="320" height="56" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+        <g stroke="#1B2A4A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="62" y="286" width="24" height="28" rx="2"/>
+          <path d="M70 286 v28 M78 286 v28 M62 295 h24 M62 304 h24"/>
+        </g>
+        <text x="104" y="307" font-size="18" font-weight="600" fill="#1B2A4A">Spreadsheets</text>
+
+        <!-- card 4: Online sales, y 360-416, centre 388 -->
+        <rect x="40" y="360" width="320" height="56" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+        <g stroke="#1B2A4A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M62 376 h24"/>
+          <path d="M64 376 l3 16 h16 l3 -16"/>
+          <circle cx="70" cy="400" r="2.5"/>
+          <circle cx="82" cy="400" r="2.5"/>
+        </g>
+        <text x="104" y="395" font-size="18" font-weight="600" fill="#1B2A4A">Online sales</text>
+
+        <!-- card 5: Invoices, y 448-504, centre 476 -->
+        <rect x="40" y="448" width="320" height="56" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+        <g stroke="#1B2A4A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M64 462 h20 v28 h-20 z"/>
+          <path d="M68 470 h12 M68 476 h12 M68 482 h8"/>
+        </g>
+        <text x="104" y="483" font-size="18" font-weight="600" fill="#1B2A4A">Invoices</text>
+
+        <!-- ===== MIDDLE: connector curves, travelling in empty space ===== -->
+        <g fill="none" stroke="#94A3B8" stroke-width="2.5">
+          <path d="M 360 124 C 500 124, 570 300, 692 300"/>
+          <path d="M 360 212 C 500 212, 570 300, 692 300"/>
+          <path d="M 360 300 L 692 300"/>
+          <path d="M 360 388 C 500 388, 570 300, 692 300"/>
+          <path d="M 360 476 C 500 476, 570 300, 692 300"/>
+        </g>
+        <circle cx="700" cy="300" r="6" fill="#2563EB"/>
+        <line x1="706" y1="300" x2="748" y2="300" stroke="#2563EB" stroke-width="3.5" marker-end="url(#arrow-blue)"/>
+
+        <!-- ===== RIGHT: one green panel ===== -->
+        <rect x="760" y="96" width="400" height="408" rx="16" fill="#1B2A4A"/>
+        <text x="792" y="132" font-size="12" font-weight="700" letter-spacing="2.5" fill="#93C5FD">VANTAGE BY NAVAARK</text>
+        <text x="792" y="176" font-size="40" font-weight="800" fill="#FFFFFF">One view.</text>
+        <text x="792" y="212" font-size="19" font-weight="600" fill="#BFDBFE">Every channel. Every store.</text>
+        <text x="792" y="238" font-size="19" font-weight="600" fill="#BFDBFE">Every SKU.</text>
+        <line x1="792" y1="262" x2="1128" y2="262" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="1"/>
+
+        <!-- mini bar chart inside the panel -->
+        <g fill="#FFFFFF" fill-opacity="0.9">
+          <rect x="792" y="360" width="26" height="60" rx="3"/>
+          <rect x="830" y="340" width="26" height="80" rx="3"/>
+          <rect x="868" y="368" width="26" height="52" rx="3"/>
+          <rect x="906" y="322" width="26" height="98" rx="3"/>
+          <rect x="944" y="352" width="26" height="68" rx="3"/>
+          <rect x="982" y="310" width="26" height="110" rx="3"/>
+          <rect x="1020" y="336" width="26" height="84" rx="3"/>
+        </g>
+        <rect x="1058" y="300" width="26" height="120" rx="3" fill="#F59E0B"/>
+        <line x1="786" y1="420" x2="1128" y2="420" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.5"/>
+        <text x="1092" y="290" font-size="12" font-weight="700" fill="#FDE68A">1 at risk</text>
+
+        <text x="792" y="446" font-size="14.5" fill="#BFDBFE">Sales, velocity, stock, OTIF and</text>
+        <text x="792" y="468" font-size="14.5" fill="#BFDBFE">deductions, and the next best</text>
+        <text x="792" y="490" font-size="14.5" fill="#BFDBFE">action, in one place.</text>
+      </svg>
       </div>
     </div>
   </section>
