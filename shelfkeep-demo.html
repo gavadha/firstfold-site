@@ -209,7 +209,7 @@
   <header class="top">
     <p class="brand">ShelfKeep by Navaark</p>
     <h1>Keep your shelf. Keep your doors.</h1>
-    <p class="tagline">We watch the doors that are close to being lost, and we tell you what to do this week to keep them.</p>
+    <p class="tagline">We watch the doors that are close to being lost, and we give you the next best action to keep them.</p>
     <div class="sample-note" id="sample-note">
       <strong>Sample data.</strong> This page uses sample data for Summit Ridge Foods, a national brand in 10,000 doors. It shows the framework we use. We put your numbers in to show your doors. The memo scales to your door count.
     </div>
@@ -250,7 +250,7 @@
     </div>
   </div>
 
-  <p class="sub" style="margin-top:16px;">The buyer watches velocity, sales per store per week. A door below the bar for weeks gets dropped at the reset. This page shows which doors are in that spot, and what to do about them now.</p>
+  <p class="sub" style="margin-top:16px;">The buyer watches velocity, sales per store per week. A door below the bar for weeks gets dropped at the reset. This page shows which doors are in that spot, and the next best action.</p>
 
   <!-- 3. Distribution health by channel -->
   <section aria-labelledby="health-h">
@@ -333,7 +333,7 @@
             <th scope="col"><button class="sort" type="button" data-sort>Trend</button></th>
             <th scope="col" class="num"><button class="sort" type="button" data-sort>Weeks of supply</button></th>
             <th scope="col"><button class="sort" type="button" data-sort>Risk</button></th>
-            <th scope="col"><button class="sort" type="button" data-sort>What to do</button></th>
+            <th scope="col"><button class="sort" type="button" data-sort>Next best action</button></th>
           </tr>
         </thead>
         <tbody id="stores-body">
@@ -355,7 +355,7 @@
             <th scope="col"><button class="sort" type="button" data-sort>Product</button></th>
             <th scope="col" class="num"><button class="sort" type="button" data-sort>Doors below the bar</button></th>
             <th scope="col"><button class="sort" type="button" data-sort>What we see</button></th>
-            <th scope="col"><button class="sort" type="button" data-sort>What to do</button></th>
+            <th scope="col"><button class="sort" type="button" data-sort>Next best action</button></th>
           </tr>
         </thead>
         <tbody id="skus-body">
@@ -365,9 +365,9 @@
     </div>
   </section>
 
-  <!-- 7. What to do this week -->
+  <!-- 7. Next best action -->
   <section aria-labelledby="week-h">
-    <h2 id="week-h">What to do this week</h2>
+    <h2 id="week-h">Next best action</h2>
     <p class="sub">Four moves. Do these before the next weekly memo.</p>
     <div class="actions" id="actions-body">
     </div>
@@ -603,13 +603,13 @@
         "<td data-label=\"Trend\">" + trend + "</td>" +
         "<td data-label=\"Weeks of supply\" class=\"num\" data-val=\"" + r[4] + "\">" + r[4] + "</td>" +
         "<td data-label=\"Risk\">" + pill + "</td>" +
-        "<td data-label=\"What to do\">" + r[6] + "</td></tr>";
+        "<td data-label=\"Next best action\">" + r[6] + "</td></tr>";
     }).join("");
     document.getElementById("skus-body").innerHTML = s.skusRows.map(function (r) {
       return "<tr><td data-label=\"Product\">" + r[0] + "</td>" +
         "<td data-label=\"Doors below the bar\" class=\"num\" data-val=\"" + r[1] + "\">" + r[1] + "</td>" +
         "<td data-label=\"What we see\">" + r[2] + "</td>" +
-        "<td data-label=\"What to do\">" + r[3] + "</td></tr>";
+        "<td data-label=\"Next best action\">" + r[3] + "</td></tr>";
     }).join("");
     document.getElementById("actions-body").innerHTML = s.actions.map(function (a, i) {
       return '<div class="action"><div class="n" aria-hidden="true">' + (i + 1) + "</div><div><h3>" + a[0] + "</h3><p>" + a[1] + "</p></div></div>";
